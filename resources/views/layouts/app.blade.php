@@ -8,8 +8,20 @@
 </head>
 <body>
     <header class="cabecera">
-        <nav class="contenedor">
+        <nav class="contenedor barra">
             <a href="{{ route('home') }}">Cleos</a>
+            <div class="barra-acciones">
+                @auth
+                    <a href="{{ route('panel') }}">{{ auth()->user()->nombre }}</a>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="boton-enlace">Cerrar sesión</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}">Ingresar</a>
+                    <a href="{{ route('registro') }}">Registrarse</a>
+                @endauth
+            </div>
         </nav>
     </header>
 
