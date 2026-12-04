@@ -1,9 +1,149 @@
-@import 'tailwindcss';
+:root { --color-primario: #4f46e5; }
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    background: #f9fafb;
+    color: #111827;
 }
+
+.contenedor { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.cabecera { background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+.cabecera a { color: var(--color-primario); font-weight: 600; text-decoration: none; }
+.pie { text-align: center; color: #6b7280; font-size: 14px; padding: 24px; }
+
+.barra { display: flex; justify-content: space-between; align-items: center; }
+.barra-acciones { display: flex; gap: 16px; align-items: center; }
+.barra-acciones form { margin: 0; }
+
+.tarjeta {
+    max-width: 440px;
+    margin: 24px auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.tarjeta label { display: block; margin-top: 14px; font-size: 14px; font-weight: 600; }
+.tarjeta input, .tarjeta select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    padding: 8px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.boton {
+    margin-top: 20px;
+    width: 100%;
+    padding: 10px;
+    background: var(--color-primario);
+    color: #ffffff;
+    border: 0;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.boton-enlace {
+    background: none;
+    border: 0;
+    color: var(--color-primario);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.error { color: #b91c1c; font-size: 13px; margin: 4px 0 0; }
+
+.tarjeta-ancha { max-width: 640px; }
+.tarjeta textarea {
+    width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px;
+    border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit;
+}
+.tarjeta input[type="color"] { height: 40px; padding: 2px; }
+
+.aviso-exito {
+    background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
+}
+
+.buscador { display: flex; gap: 8px; margin: 16px 0; }
+.buscador input { flex: 1; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
+
+.boton-chico {
+    display: inline-block; padding: 8px 14px; background: var(--color-primario); color: #ffffff;
+    border: 0; border-radius: 8px; font-size: 14px; text-decoration: none; cursor: pointer;
+}
+.boton-peligro { background: #b91c1c; }
+.acciones { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
+.acciones form { margin: 0; }
+
+.insignia { padding: 2px 10px; border-radius: 999px; font-size: 13px; background: #e5e7eb; }
+.insignia-activo { background: #d1fae5; color: #065f46; }
+.insignia-inactivo { background: #fee2e2; color: #991b1b; }
+.insignia-suspendido { background: #fef3c7; color: #92400e; }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.tarjeta-tienda, .producto {
+    display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #ffffff;
+    border: 1px solid #e5e7eb; border-radius: 12px; text-decoration: none; color: inherit;
+}
+.tarjeta-tienda { border-top: 4px solid var(--color-primario); }
+.tarjeta-tienda small, .producto small { color: #6b7280; }
+.producto span { color: var(--color-primario); font-weight: 600; }
+
+.tienda h2 { margin-top: 32px; }
+.portada { width: 100%; height: 200px; object-fit: cover; border-radius: 12px; display: block; }
+.portada-vacia { background: var(--color-secundario); }
+.tienda-cabecera { display: flex; gap: 16px; align-items: center; margin: 16px 0; }
+.tienda-cabecera h1 { margin: 0; color: var(--color-primario); }
+.logo { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; border: 2px solid var(--color-secundario); }
+.eslogan { margin: 4px 0 0; color: #6b7280; }
+.contacto { color: #4b5563; }
+.tienda a { color: var(--color-primario); }
+
+.pagination { display: flex; gap: 6px; list-style: none; padding: 0; justify-content: center; margin: 24px 0; }
+.pagination .page-link {
+    display: block; padding: 6px 12px; border: 1px solid #d1d5db; border-radius: 6px;
+    background: #ffffff; color: var(--color-primario); text-decoration: none;
+}
+.pagination .active .page-link { background: var(--color-primario); color: #ffffff; }
+.pagination .disabled .page-link { color: #9ca3af; }
+
+.aviso-error {
+    background: #fef2f2; border: 1px solid #fecaca; color: #991b1b;
+    padding: 10px 14px; border-radius: 8px; margin-bottom: 16px;
+}
+
+.buscador select { padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; background: #ffffff; }
+
+.insignia-borrador { background: #e0e7ff; color: #3730a3; }
+
+.tabla-envoltura { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; }
+.tabla th, .tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e5e7eb; }
+.tabla th { font-size: 13px; color: #6b7280; }
+.tabla td.acciones { margin-top: 0; }
+
+.tarjeta .checks { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.tarjeta .check { display: flex; align-items: center; gap: 8px; margin-top: 0; font-weight: 400; }
+.tarjeta .check input { width: auto; margin: 0; }
+
+.variante { border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-top: 12px; }
+.variante-resumen { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.variante details { margin-top: 10px; }
+.variante summary { cursor: pointer; color: var(--color-primario); font-weight: 600; }
+.stock-bajo { color: #b91c1c; font-weight: 600; }
+
+.fila-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; align-items: end; margin-top: 12px; }
+.fila-form label { margin-top: 0; font-size: 13px; }
+.fila-form .boton-chico { height: 38px; }
+
+.categoria { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.categoria-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
+.categoria-fila .acciones { margin-top: 0; }
+.categoria-hija { padding-left: 16px; color: #374151; }
