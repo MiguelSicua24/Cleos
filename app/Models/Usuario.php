@@ -41,7 +41,7 @@ class Usuario extends Authenticatable
         return $this->roles->pluck('nombre')->intersect($nombres)->isNotEmpty();
     }
 
-        public function local(): HasOne
+    public function local(): \Illuminate\Database\Eloquent\Relations\HasOne
     {
         return $this->hasOne(LocalVirtual::class, 'id_emprendedor', 'id_usuario');
     }
