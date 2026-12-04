@@ -14,6 +14,10 @@
                 @auth
                     @if (auth()->user()->tieneRol('EMPRENDEDOR'))
                         <a href="{{ route('mitienda.index') }}">Mi tienda</a>
+                        <a href="{{ route('productos.index') }}">Productos</a>
+                    @endif
+                    @if (auth()->user()->tieneRol('ADMINISTRADOR'))
+                        <a href="{{ route('categorias.index') }}">Categorías</a>
                     @endif
                     <a href="{{ route('panel') }}">{{ auth()->user()->nombre }}</a>
                     <form method="POST" action="{{ route('logout') }}">
@@ -31,6 +35,9 @@
     <main class="contenedor">
         @if (session('exito'))
             <div class="aviso-exito">{{ session('exito') }}</div>
+        @endif
+        @if (session('error'))
+            <div class="aviso-error">{{ session('error') }}</div>
         @endif
 
         @yield('content')
