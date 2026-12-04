@@ -12,6 +12,9 @@
             <a href="{{ route('home') }}">Cleos</a>
             <div class="barra-acciones">
                 @auth
+                    @if (auth()->user()->tieneRol('EMPRENDEDOR'))
+                        <a href="{{ route('mitienda.index') }}">Mi tienda</a>
+                    @endif
                     <a href="{{ route('panel') }}">{{ auth()->user()->nombre }}</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -26,6 +29,10 @@
     </header>
 
     <main class="contenedor">
+        @if (session('exito'))
+            <div class="aviso-exito">{{ session('exito') }}</div>
+        @endif
+
         @yield('content')
     </main>
 

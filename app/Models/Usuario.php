@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Usuario extends Authenticatable
 {
@@ -38,5 +39,10 @@ class Usuario extends Authenticatable
     public function tieneRol(string ...$nombres): bool
     {
         return $this->roles->pluck('nombre')->intersect($nombres)->isNotEmpty();
+    }
+
+        public function local(): HasOne
+    {
+        return $this->hasOne(LocalVirtual::class, 'id_emprendedor', 'id_usuario');
     }
 }
