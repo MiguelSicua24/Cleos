@@ -2,6 +2,7 @@
 
 @section('content')
     <h1>Vitrina de tiendas</h1>
+        <p><a class="boton-chico" href="{{ route('catalogo.index') }}">Ver catálogo de productos</a></p>
 
     <form method="GET" action="{{ route('home') }}" class="buscador">
         <input type="search" name="q" value="{{ $q }}" placeholder="Buscar tienda...">
