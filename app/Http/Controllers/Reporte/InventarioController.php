@@ -1,5 +1,5 @@
 <?php
-
+#cambiosgit
 namespace App\Http\Controllers\Reporte;
 
 use App\Http\Controllers\Concerns\UsaTiendaPropia;
