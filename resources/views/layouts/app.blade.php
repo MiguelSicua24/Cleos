@@ -11,6 +11,7 @@
         <nav class="contenedor barra">
             <a href="{{ route('home') }}">Cleos</a>
             <div class="barra-acciones">
+                <a href="{{ route('catalogo.index') }}">Catálogo</a>
                 @auth
                     @if (auth()->user()->tieneRol('EMPRENDEDOR'))
                         <a href="{{ route('mitienda.index') }}">Mi tienda</a>

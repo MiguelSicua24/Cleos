@@ -21,4 +21,10 @@ class Variante extends ModeloCleos
     {
         return $this->hasMany(MovimientoStock::class, 'id_variante', 'id_variante');
     }
+
+    public function etiqueta(): string
+    {
+        return collect([$this->talla, $this->color, $this->material])->filter()->join(' · ')
+            ?: 'Variante única';
+    }
 }
