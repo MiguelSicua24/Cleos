@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,19 +12,19 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-    ->withMiddleware(function (Middleware $middleware) {
+    ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'rol' => \App\Http\Middleware\VerificarRol::class,
         ]);
+
+        $middleware->api(prepend: [
+            \App\Http\Middleware\ForzarJson::class,
+        ]);
     })
-    ->withExceptions(function (Exceptions $exceptions) {
-        $exceptions->render(function (QueryException $e, Request $request) {
-            if (($e->errorInfo[0] ?? null) === '45000') {
-                return back()->withInput()->withErrors([
-                    'general' => $e->errorInfo[2] ?? 'No se pudo completar la operación.',
-                ]);
-            }
-        });
+    ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
+        );
 
         $exceptions->report(function (\Throwable $e) {
             // Los 404, 403 y similares no son errores críticos.

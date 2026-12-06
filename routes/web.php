@@ -11,3 +11,5 @@ require __DIR__ . '/modulos/catalogo.php';
 require __DIR__ . '/modulos/sincronizacion.php';
 require __DIR__ . '/modulos/pedidos.php';
 require __DIR__ . '/modulos/auth.php';
+
+#nuevos modulos
