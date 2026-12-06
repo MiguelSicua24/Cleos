@@ -34,7 +34,7 @@
                     <p>Este producto no tiene variantes disponibles por ahora.</p>
                 @else
                     <label for="variante">Variante</label>
-                    <select id="variante">
+                    <select id="variante" name="id_variante" form="form-carrito">
                         @foreach ($producto->variantes as $v)
                             <option value="{{ $v->id_variante }}"
                                     data-precio="${{ number_format($v->precio, 0, ',', '.') }}"
@@ -50,7 +50,24 @@
                         {{ $inicial->stock_actual > 0 ? 'Disponible: ' . $inicial->stock_actual . ' unidades' : 'Agotado' }}
                     </p>
 
-                    {{-- Aquí se agregará el botón "Solicitar" del módulo de Pedidos. --}}
+                                        @auth
+                        @if (auth()->user()->tieneRol('CLIENTE'))
+                            <form id="form-carrito" method="POST" action="{{ route('carrito.agregar') }}" class="fila-form">
+                                @csrf
+                                <label>Cantidad
+                                    <input type="number" name="cantidad" min="1" max="1000" value="1" required>
+                                </label>
+                                <button type="submit" class="boton-chico">Agregar al carrito</button>
+                            </form>
+                        @else
+                            <p class="resultados">Las cuentas de emprendedor y administrador no realizan compras.</p>
+                        @endif
+                    @else
+                        <p>
+                            <a href="{{ route('login') }}">Ingresa</a> o
+                            <a href="{{ route('registro') }}">regístrate como cliente</a> para comprar.
+                        </p>
+                    @endauth
                 @endif
 
                 <p class="contacto">
