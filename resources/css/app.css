@@ -147,3 +147,37 @@ body {
 .categoria-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 4px 0; }
 .categoria-fila .acciones { margin-top: 0; }
 .categoria-hija { padding-left: 16px; color: #374151; }
+
+.migas { font-size: 14px; color: #6b7280; margin-bottom: 12px; }
+.migas a { color: var(--color-primario); }
+
+.filtros {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: end;
+    background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; margin: 16px 0;
+}
+.filtros label { display: block; font-size: 13px; font-weight: 600; }
+.filtros input, .filtros select {
+    width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px 10px;
+    border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; background: #ffffff;
+}
+.filtros-acciones { display: flex; gap: 12px; align-items: center; }
+.filtros-acciones a { color: var(--color-primario); }
+.resultados { color: #6b7280; margin: 0 0 12px; }
+
+.etiqueta-tienda { font-size: 13px; color: var(--color-primario); }
+.stock-ok { color: #047857; font-weight: 600; }
+
+.ficha {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px;
+    background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px;
+}
+@media (max-width: 720px) { .ficha { grid-template-columns: 1fr; } }
+.ficha-imagen {
+    display: flex; align-items: center; justify-content: center; min-height: 240px; border-radius: 12px;
+    background: var(--color-secundario, #e0e7ff); color: var(--color-primario); font-size: 72px; font-weight: 700;
+}
+.ficha select { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
+.ficha h1 { margin-top: 0; }
+.precio-grande { font-size: 28px; font-weight: 700; color: var(--color-primario); margin: 8px 0; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.chip { padding: 2px 10px; border-radius: 999px; background: #e5e7eb; font-size: 13px; text-decoration: none; color: #374151; }

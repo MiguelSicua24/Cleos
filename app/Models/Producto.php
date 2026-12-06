@@ -34,6 +34,14 @@ class Producto extends ModeloCleos
         return $consulta->where('estado', 'ACTIVO');
     }
 
+    // Vitrina pública: producto activo y de una tienda activa.
+    public function scopePublico(Builder $consulta): Builder
+    {
+        return $consulta
+            ->where('producto.estado', 'ACTIVO')
+            ->whereHas('local', fn (Builder $l) => $l->where('estado', 'ACTIVO'));
+    }
+
     public function scopeBuscar(Builder $consulta, string $texto): Builder
     {
         return $consulta->where(function (Builder $q) use ($texto) {

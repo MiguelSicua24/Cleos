@@ -1,12 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoriaController;
+use App\Http\Controllers\Catalogo\CatalogoController;
 use App\Http\Controllers\Catalogo\ProductoController;
 use App\Http\Controllers\Catalogo\StockController;
 use App\Http\Controllers\Catalogo\VarianteController;
 use Illuminate\Support\Facades\Route;
 
 // Módulo 3: Catálogo
+
+// Vitrina pública
+Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
+Route::get('/producto/{id}', [CatalogoController::class, 'show'])->whereNumber('id')->name('catalogo.show');
 
 // Categorías (administrador)
 Route::middleware(['auth', 'rol:ADMINISTRADOR'])

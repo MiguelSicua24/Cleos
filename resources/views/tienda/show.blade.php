@@ -45,13 +45,13 @@
             <div class="rejilla">
                 @foreach ($productos as $p)
                     @php $precio = $p->variantes->min('precio'); @endphp
-                    <div class="producto">
+                    <a class="producto" href="{{ route('catalogo.show', $p->id_producto) }}">
                         <strong>{{ $p->nombre }}</strong>
                         @if ($p->marca) <small>{{ $p->marca }}</small> @endif
                         @if ($precio !== null)
                             <span>Desde ${{ number_format($precio, 0, ',', '.') }}</span>
                         @endif
-                    </div>
+                    </a>
                 @endforeach
             </div>
 
