@@ -185,3 +185,18 @@ body {
 .cantidad-form { display: flex; gap: 6px; align-items: center; margin: 0; }
 .cantidad-form input { width: 76px; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
 .total-carrito { font-size: 18px; font-weight: 600; text-align: right; }
+.seccion { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-top: 16px; }
+.seccion h2 { margin-top: 0; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0 20px; }
+.kpi { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 14px; }
+.kpi strong { display: block; font-size: 26px; color: var(--color-primario); }
+.kpi span { font-size: 13px; color: #6b7280; }
+.kpi-alerta strong { color: #b91c1c; }
+
+.barra-fila { display: grid; grid-template-columns: 180px 1fr 50px; gap: 10px; align-items: center; margin: 8px 0; }
+.barra { background: #e5e7eb; border-radius: 999px; height: 14px; overflow: hidden; }
+.barra-relleno { background: var(--color-primario); height: 100%; border-radius: 999px; }
+.barra-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.barra-valor { text-align: right; font-weight: 600; }
+@media (max-width: 600px) { .barra-fila { grid-template-columns: 110px 1fr 40px; } }
