@@ -23,6 +23,11 @@
                         <a href="{{ route('reportes.index') }}">Reportes</a>
                     @endif
                     <a href="{{ route('panel') }}">{{ auth()->user()->nombre }}</a>
+
+                    @if (auth()->user()->tieneRol('CLIENTE'))
+                        <a href="{{ route('carrito.index') }}">Carrito ({{ app(\App\Services\Carrito::class)->totalUnidades() }})</a>
+                    @endif
+                    
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="boton-enlace">Cerrar sesión</button>
