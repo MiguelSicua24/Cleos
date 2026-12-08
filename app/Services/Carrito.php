@@ -67,7 +67,8 @@ class Carrito
     }
 
     /**
-     * Devuelve las líneas agrupadas por tienda. Quita o ajusta lo que ya no se puede comprar.
+     * Líneas agrupadas por tienda, con el tipo de compra de cada una (NORMAL o MAYOR).
+     * Quita o ajusta lo que ya no se puede comprar.
      */
     public function detalle(): array
     {
@@ -96,29 +97,42 @@ class Carrito
                 $nombre = $variante->producto->nombre . ' (' . $variante->etiqueta() . ')';
                 $disponible = (int) $variante->stock_actual;
 
-                if ($disponible <= 0) {
-                    $this->quitar($id);
-                    $avisos[] = "Quitamos {$nombre} porque se agotó.";
-                    continue;
+                if (! $variante->esMayorista($cantidad)) {
+                    if ($disponible <= 0) {
+                        $this->quitar($id);
+                        $avisos[] = "Quitamos {$nombre} porque se agotó.";
+                        continue;
+                    }
+
+                    if ($cantidad > $disponible) {
+                        $cantidad = $disponible;
+                        $this->fijar($variante, $cantidad);
+                        $avisos[] = "Ajustamos {$nombre} a {$disponible} unidades por disponibilidad.";
+                    }
                 }
 
-                if ($cantidad > $disponible) {
-                    $cantidad = $disponible;
-                    $this->fijar($variante, $cantidad);
-                    $avisos[] = "Ajustamos {$nombre} a {$disponible} unidades por disponibilidad.";
-                }
-
+                $mayorista = $variante->esMayorista($cantidad);
                 $local = $variante->producto->local;
                 $subtotal = (float) $variante->precio * $cantidad;
 
-                $locales[$local->id_local] ??= ['local' => $local, 'lineas' => [], 'subtotal' => 0.0];
+                $locales[$local->id_local] ??= [
+                    'local' => $local,
+                    'lineas' => [],
+                    'subtotal' => 0.0,
+                    'tipo' => 'NORMAL',
+                ];
                 $locales[$local->id_local]['lineas'][] = [
                     'variante' => $variante,
                     'nombre' => $nombre,
                     'cantidad' => $cantidad,
                     'subtotal' => $subtotal,
+                    'mayorista' => $mayorista,
                 ];
                 $locales[$local->id_local]['subtotal'] += $subtotal;
+
+                if ($mayorista) {
+                    $locales[$local->id_local]['tipo'] = 'MAYOR';
+                }
 
                 $total += $subtotal;
                 $unidades += $cantidad;
@@ -130,14 +144,21 @@ class Carrito
 
     private function fijar(Variante $variante, int $cantidad): ?string
     {
-        $disponible = (int) $variante->stock_actual;
+        // Una línea mayorista puede superar el stock: el emprendedor lo ajusta al cotizar.
+        if (! $variante->esMayorista($cantidad)) {
+            $disponible = (int) $variante->stock_actual;
+            $umbral = $variante->producto->cantidad_mayorista;
+            $pista = $umbral !== null
+                ? " Desde {$umbral} unidades la compra es mayorista y se cotiza."
+                : '';
 
-        if ($disponible <= 0) {
-            return 'Esa variante está agotada.';
-        }
+            if ($disponible <= 0) {
+                return 'Esa variante está agotada.' . $pista;
+            }
 
-        if ($cantidad > $disponible) {
-            return "Solo hay {$disponible} unidades disponibles de esta variante.";
+            if ($cantidad > $disponible) {
+                return "Solo hay {$disponible} unidades disponibles de esta variante." . $pista;
+            }
         }
 
         $items = $this->cantidades();

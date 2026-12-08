@@ -200,3 +200,11 @@ body {
 .barra-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .barra-valor { text-align: right; font-weight: 600; }
 @media (max-width: 600px) { .barra-fila { grid-template-columns: 110px 1fr 40px; } }
+
+.insignia-normal { background: #d1fae5; color: #065f46; }
+.insignia-mayor { background: #e0e7ff; color: #3730a3; }
+.insignia-solicitado { background: #fef3c7; color: #92400e; }
+.insignia-cotizado { background: #dbeafe; color: #1e40af; }
+.insignia-confirmado { background: #d1fae5; color: #065f46; }
+.insignia-rechazado { background: #fee2e2; color: #991b1b; }
+.insignia-cancelado { background: #e5e7eb; color: #374151; }

@@ -12,7 +12,7 @@ class Producto extends ModeloCleos
     protected $table = 'producto';
     protected $primaryKey = 'id_producto';
 
-    protected $fillable = ['nombre', 'descripcion', 'marca', 'codigo_referencia', 'estado'];
+    protected $fillable = ['nombre', 'descripcion', 'marca', 'codigo_referencia', 'cantidad_mayorista', 'estado'];
 
     public function local(): BelongsTo
     {

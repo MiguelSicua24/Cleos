@@ -43,7 +43,7 @@ class ProductoApiController extends Controller
             ->with(['categorias', 'variantes' => fn ($q) => $q->orderBy('id_variante')])
             ->findOrFail($id);
 
-        return response()->json(['data' => $this->detalle($producto)]);
+        return response()->json(['data' => $this->detalle($producto), 'cantidad_mayorista' => $producto->cantidad_mayorista]);
     }
 
     public function store(GuardarProductoRequest $request): JsonResponse
