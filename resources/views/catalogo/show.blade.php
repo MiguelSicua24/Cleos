@@ -46,6 +46,11 @@
                     </select>
 
                     <p class="precio-grande" id="v-precio">${{ number_format($inicial->precio, 0, ',', '.') }}</p>
+
+                    @if ($producto->cantidad_mayorista)
+                        <p class="resultados">Compra mayorista desde {{ $producto->cantidad_mayorista }} unidades por variante: se cotiza con la tienda.</p>
+                    @endif
+                    
                     <p id="v-stock" class="{{ $inicial->stock_actual > 0 ? 'stock-ok' : 'stock-bajo' }}">
                         {{ $inicial->stock_actual > 0 ? 'Disponible: ' . $inicial->stock_actual . ' unidades' : 'Agotado' }}
                     </p>

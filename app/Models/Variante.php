@@ -27,4 +27,12 @@ class Variante extends ModeloCleos
         return collect([$this->talla, $this->color, $this->material])->filter()->join(' · ')
             ?: 'Variante única';
     }
+
+    // Una línea es mayorista cuando su cantidad alcanza el mínimo mayorista del producto.
+    public function esMayorista(int $cantidad): bool
+    {
+        $umbral = $this->producto?->cantidad_mayorista;
+
+        return $umbral !== null && $cantidad >= (int) $umbral;
+    }
 }

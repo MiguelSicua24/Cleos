@@ -13,6 +13,10 @@
 <label for="codigo_referencia">Código de referencia (opcional, único en tu tienda)</label>
 <input id="codigo_referencia" type="text" name="codigo_referencia" value="{{ old('codigo_referencia', $producto->codigo_referencia) }}">
 @error('codigo_referencia') <p class="error">{{ $message }}</p> @enderror
+<label for="cantidad_mayorista">Mínimo mayorista (opcional). Desde esta cantidad por variante, la venta se cotiza</label>
+<input id="cantidad_mayorista" type="number" min="2" name="cantidad_mayorista"
+       value="{{ old('cantidad_mayorista', $producto->cantidad_mayorista) }}">
+@error('cantidad_mayorista') <p class="error">{{ $message }}</p> @enderror
 
 <label>Categorías</label>
 <div class="checks">

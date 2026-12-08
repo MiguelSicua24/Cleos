@@ -14,16 +14,28 @@
         <p><a class="boton-chico" href="{{ route('catalogo.index') }}">Ver catálogo</a></p>
     @else
         <p>
-            Se enviará una solicitud independiente por cada tienda.
+            Se enviará un pedido independiente por cada tienda.
             Tienes {{ $carrito['unidades'] }} {{ $carrito['unidades'] === 1 ? 'unidad' : 'unidades' }}
             de {{ count($carrito['locales']) }} {{ count($carrito['locales']) === 1 ? 'tienda' : 'tiendas' }}.
         </p>
 
         @foreach ($carrito['locales'] as $grupo)
+            @php $esMayor = $grupo['tipo'] === 'MAYOR'; @endphp
             <div class="seccion">
                 <h2>
                     <a href="{{ route('tienda.show', $grupo['local']->url_tienda) }}">{{ $grupo['local']->nombre_tienda }}</a>
+                    <span class="insignia {{ $esMayor ? 'insignia-mayor' : 'insignia-normal' }}">
+                        {{ $esMayor ? 'Compra mayorista' : 'Compra normal' }}
+                    </span>
                 </h2>
+
+                <p class="resultados">
+                    @if ($esMayor)
+                        Este pedido se cotiza: el emprendedor te enviará el precio final y el plazo, y tú decides si lo aceptas.
+                    @else
+                        Se confirma al enviarla, al precio publicado. El pago y la entrega los coordinas con la tienda.
+                    @endif
+                </p>
 
                 <div class="tabla-envoltura">
                     <table class="tabla">
@@ -35,6 +47,7 @@
                                 <tr>
                                     <td>
                                         <a href="{{ route('catalogo.show', $l['variante']->id_producto) }}">{{ $l['nombre'] }}</a>
+                                        @if ($l['mayorista']) <small class="etiqueta-tienda">Cantidad mayorista</small> @endif
                                     </td>
                                     <td>${{ number_format($l['variante']->precio, 0, ',', '.') }}</td>
                                     <td>
@@ -42,8 +55,7 @@
                                               action="{{ route('carrito.actualizar', $l['variante']->id_variante) }}">
                                             @csrf
                                             @method('PUT')
-                                            <input type="number" name="cantidad" value="{{ $l['cantidad'] }}"
-                                                   min="1" max="{{ $l['variante']->stock_actual }}" required>
+                                            <input type="number" name="cantidad" value="{{ $l['cantidad'] }}" min="1" max="1000" required>
                                             <button type="submit" class="boton-chico">Actualizar</button>
                                         </form>
                                         <small>Disponibles: {{ $l['variante']->stock_actual }}</small>
@@ -62,11 +74,21 @@
                     </table>
                 </div>
 
-                <p class="total-carrito">Subtotal de la tienda: ${{ number_format($grupo['subtotal'], 0, ',', '.') }}</p>
+                <p class="total-carrito">
+                    {{ $esMayor ? 'Total solicitado (referencia)' : 'Total' }}: ${{ number_format($grupo['subtotal'], 0, ',', '.') }}
+                </p>
+
+                <form method="POST" action="{{ route('pedidos.store', $grupo['local']->id_local) }}"
+                      onsubmit="return confirm('{{ $esMayor ? '¿Enviar la solicitud de cotización a esta tienda?' : '¿Confirmar la compra? Se descontará el stock.' }}');">
+                    @csrf
+                    <button type="submit" class="boton">
+                        {{ $esMayor ? 'Solicitar cotización' : 'Confirmar compra' }}
+                    </button>
+                </form>
             </div>
         @endforeach
 
-        <p class="total-carrito">Total: ${{ number_format($carrito['total'], 0, ',', '.') }}</p>
+        <p class="total-carrito">Total del carrito: ${{ number_format($carrito['total'], 0, ',', '.') }}</p>
 
         <div class="acciones">
             <form method="POST" action="{{ route('carrito.vaciar') }}"
@@ -75,7 +97,6 @@
                 @method('DELETE')
                 <button type="submit" class="boton-chico boton-peligro">Vaciar carrito</button>
             </form>
-            {{-- El botón "Enviar solicitud" se agrega en la Parte B. --}}
         </div>
     @endif
 @endsection
