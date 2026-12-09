@@ -45,8 +45,10 @@ class LoginController extends Controller
             $request->session()->regenerate();
             $this->auditar($request, 'LOGIN_EXITOSO', 'Inicio de sesión correcto', Auth::id());
 
-            return redirect()->intended(route('panel'));
+            return redirect()->intended(route('panel'))
+                ->with('exito', '¡Bienvenido de nuevo! Has iniciado sesión correctamente.');
         }
+
 
         $existente = Usuario::where('correo', $datos['correo'])->first();
         $this->auditar($request, 'LOGIN_FALLIDO', 'Credenciales inválidas o cuenta no activa', $existente?->id_usuario);

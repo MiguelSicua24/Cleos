@@ -10,12 +10,13 @@
             @csrf
 
             <label for="correo">Correo</label>
-            <input id="correo" type="email" name="correo" value="{{ old('correo') }}" required autofocus>
+            <input id="correo" type="email" name="correo" value="{{ old('correo') }}" placeholder="ejemplo@correo.com" required autofocus>
             @error('correo') <p class="error">{{ $message }}</p> @enderror
 
             <label for="password">Contraseña</label>
-            <input id="password" type="password" name="password" required>
+            <input id="password" type="password" name="password" placeholder="Tu contraseña" required>
             @error('password') <p class="error">{{ $message }}</p> @enderror
+
 
             <button type="submit" class="boton">Ingresar</button>
         </form>
