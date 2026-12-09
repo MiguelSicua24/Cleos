@@ -13,9 +13,13 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use App\Services\PedidoPdf;
 use Illuminate\Http\Response;
+use App\Http\Controllers\Concerns\ManejaErroresPedido;
+use Illuminate\Support\Facades\Validator;
 
 class PedidoController extends Controller
 {
+    use ManejaErroresPedido;
+
     public function index(Request $request): View
     {
         $pedidos = Pedido::where('id_cliente', $request->user()->id_usuario)
@@ -87,5 +91,45 @@ class PedidoController extends Controller
         }
 
         return $pdf->respuesta($pedido);
+        public function responder(Request $request, PedidoService $servicio, int $id): RedirectResponse
+    {
+        $validador = Validator::make($request->all(), [
+            'decision' => ['required', 'in:aceptar,rechazar'],
+            'motivo' => ['nullable', 'string', 'max:255'],
+        ], [
+            'decision.required' => 'Elige si aceptas o rechazas la cotización.',
+            'decision.in' => 'Decisión no válida.',
+            'motivo.max' => 'El motivo admite hasta 255 caracteres.',
+        ]);
+
+        if ($validador->fails()) {
+            return back()->with('error', $validador->errors()->first());
+        }
+
+        $acepta = $request->input('decision') === 'aceptar';
+
+        $error = $this->intentar(fn () => $servicio->responder(
+            $request->user(), $id, $acepta, $request->input('motivo')
+        ));
+
+        if ($error) {
+            return back()->with('error', $error);
+        }
+
+        return redirect()->route('pedidos.show', $id)->with(
+            'exito',
+            $acepta ? 'Aceptaste la cotización: tu pedido quedó confirmado.' : 'Rechazaste la cotización.'
+        );
+    }
+
+    public function cancelar(Request $request, PedidoService $servicio, int $id): RedirectResponse
+    {
+        $request->validate(['motivo' => ['nullable', 'string', 'max:255']]);
+
+        $error = $this->intentar(fn () => $servicio->cancelar($request->user(), $id, $request->input('motivo')));
+
+        return $error
+            ? back()->with('error', $error)
+            : redirect()->route('pedidos.show', $id)->with('exito', 'Pedido cancelado.');
     }
 }

@@ -208,3 +208,7 @@ body {
 .insignia-confirmado { background: #d1fae5; color: #065f46; }
 .insignia-rechazado { background: #fee2e2; color: #991b1b; }
 .insignia-cancelado { background: #e5e7eb; color: #374151; }
+
+.tabla input[type="number"] { width: 110px; padding: 6px 8px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
+.filtros-estado a { margin-right: 4px; }
+textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; font-family: inherit; }
