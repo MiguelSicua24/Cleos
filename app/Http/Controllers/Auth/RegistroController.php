@@ -40,6 +40,7 @@ class RegistroController extends Controller
         Auth::login($usuario);
         $request->session()->regenerate();
 
-        return redirect()->route('panel');
+        return redirect()->route('panel')
+        ->with('exito', '¡Cuenta creada con éxito! Bienvenido a Cleos.');
     }
 }
