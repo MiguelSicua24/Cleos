@@ -12,5 +12,6 @@ require __DIR__ . '/modulos/sincronizacion.php';
 require __DIR__ . '/modulos/pedidos.php';
 require __DIR__ . '/modulos/auth.php';
 require __DIR__ . '/modulos/reportes.php';
+require __DIR__ . '/modulos/admin.php';
 
 #nuevos modulos

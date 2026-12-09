@@ -12,6 +12,7 @@
     <div class="acciones">
         <a class="boton-chico" href="{{ route('reportes.inventario') }}">Reporte de inventario</a>
         <a class="boton-chico" href="{{ route('reportes.inventario.csv') }}">Descargar CSV</a>
+        <a class="boton-chico boton-claro" href="{{ route('reportes.ventas') }}">Reporte de pedidos y ventas</a>
     </div>
 
     <div class="kpis">

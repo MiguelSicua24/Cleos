@@ -51,7 +51,7 @@ class ProductoApiController extends Controller
         $local = $this->local($request);
 
         $producto = DB::transaction(function () use ($request, $local) {
-            $producto = $local->productos()->create($request->safe()->except('categorias'));
+            $producto = $local->productos()->create($request->safe()->except(['categorias', 'imagenes']));
             $producto->categorias()->sync($request->input('categorias', []));
 
             return $producto;
@@ -85,7 +85,7 @@ class ProductoApiController extends Controller
         }
 
         DB::transaction(function () use ($request, $producto) {
-            $producto->update($request->safe()->except('categorias'));
+            $producto->update($request->safe()->except(['categorias', 'imagenes']));
 
             if ($request->has('categorias')) {
                 $producto->categorias()->sync($request->input('categorias', []));

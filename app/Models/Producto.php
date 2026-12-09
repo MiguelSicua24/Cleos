@@ -24,6 +24,12 @@ class Producto extends ModeloCleos
         return $this->hasMany(Variante::class, 'id_producto', 'id_producto');
     }
 
+    // Galería del producto (RF-17). El orden 1 es la imagen principal.
+    public function imagenes(): HasMany
+    {
+        return $this->hasMany(Imagen::class, 'id_producto', 'id_producto')->orderBy('orden');
+    }
+
     public function categorias(): BelongsToMany
     {
         return $this->belongsToMany(Categoria::class, 'categoria_producto', 'id_producto', 'id_categoria');

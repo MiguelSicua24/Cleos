@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Sincronizacion;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Sincronizacion\ConfirmarBorradorRequest;
+use App\Models\Producto;
+use App\Services\ImagenProductoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -30,7 +32,7 @@ class BorradorController extends Controller
         return view('sincronizacion.borrador', compact('producto', 'imagenes', 'categorias'));
     }
 
-    public function confirm(ConfirmarBorradorRequest $request, int $id)
+    public function confirm(ConfirmarBorradorRequest $request, int $id, ImagenProductoService $servicioImagenes)
     {
         $this->borrador($request, $id);
         $d = $request->validated();
@@ -68,7 +70,11 @@ class BorradorController extends Controller
             DB::table('producto')->where('id_producto', $id)->update(['estado' => 'ACTIVO']);
         });
 
-        return redirect()->route('sincronizacion.index')->with('ok', 'Producto publicado en tu tienda.');
+        if ($request->hasFile('imagenes')) {
+            $servicioImagenes->guardar(Producto::findOrFail($id), $request->file('imagenes'));
+        }
+
+        return redirect()->route('productos.edit', $id)->with('exito', '¡Listo! Tu producto ya está publicado en tu tienda.');
     }
 
     public function discard(Request $request, int $id)
@@ -76,6 +82,6 @@ class BorradorController extends Controller
         $this->borrador($request, $id);
         DB::table('producto')->where('id_producto', $id)->update(['estado' => 'INACTIVO']);
 
-        return redirect()->route('sincronizacion.index')->with('ok', 'Borrador descartado.');
+        return redirect()->route('sincronizacion.index')->with('exito', 'Listo, descartamos ese producto importado.');
     }
 }

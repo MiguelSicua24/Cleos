@@ -7,6 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\GuardarProductoRequest;
 use App\Models\Categoria;
 use App\Models\Producto;
+use App\Services\ImagenProductoService;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,16 +53,20 @@ class ProductoController extends Controller
         ]);
     }
 
-    public function store(GuardarProductoRequest $request): RedirectResponse
+    public function store(GuardarProductoRequest $request, ImagenProductoService $imagenes): RedirectResponse
     {
         $local = $this->localPropio($request);
 
         $producto = DB::transaction(function () use ($request, $local) {
-            $producto = $local->productos()->create($request->safe()->except('categorias'));
+            $producto = $local->productos()->create($request->safe()->except(['categorias', 'imagenes']));
             $producto->categorias()->sync($request->input('categorias', []));
 
             return $producto;
         });
+
+        if ($request->hasFile('imagenes')) {
+            $imagenes->guardar($producto, $request->file('imagenes'));
+        }
 
         return redirect()
             ->route('productos.edit', $producto->id_producto)
@@ -73,6 +79,7 @@ class ProductoController extends Controller
         $producto->load([
             'variantes' => fn ($q) => $q->orderBy('id_variante'),
             'categorias',
+            'imagenes',
         ]);
 
         return view('catalogo.productos.edit', [
@@ -87,7 +94,7 @@ class ProductoController extends Controller
         $producto = $this->productoPropio($request, $id);
 
         DB::transaction(function () use ($request, $producto) {
-            $producto->update($request->safe()->except('categorias'));
+            $producto->update($request->safe()->except(['categorias', 'imagenes']));
             $producto->categorias()->sync($request->input('categorias', []));
         });
 
@@ -120,6 +127,29 @@ class ProductoController extends Controller
         }
 
         return back()->with('exito', 'El estado del producto se actualizó.');
+    }
+
+    // RF-21: eliminar. Si el producto ya tiene pedidos no se puede borrar (se conserva el historial): se desactiva.
+    public function destroy(Request $request, int $id): RedirectResponse
+    {
+        $producto = $this->productoPropio($request, $id);
+        $rutas = $producto->imagenes()->pluck('url_imagen')->all();
+
+        try {
+            DB::transaction(fn () => $producto->delete());
+        } catch (QueryException $e) {
+            report($e);
+
+            return back()->with('error', 'Este producto ya tiene pedidos y no se puede eliminar. Puedes desactivarlo para que deje de verse en la tienda.');
+        }
+
+        foreach ($rutas as $ruta) {
+            if (! preg_match('#^https?://#i', $ruta)) {
+                Storage::disk('public')->delete($ruta);
+            }
+        }
+
+        return redirect()->route('productos.index')->with('exito', 'El producto se eliminó.');
     }
 
     private function categoriasActivas()

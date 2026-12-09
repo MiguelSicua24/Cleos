@@ -14,7 +14,7 @@ class ImportacionController extends Controller
     {
         $local = $request->user()->local;
         if (! $local) {
-            return redirect()->route('home')->with('error', 'Primero crea tu tienda para poder importar productos.');
+            return redirect()->route('home')->with('error', 'Primero crea tu tienda para poder traer productos de tu red social.');
         }
 
         $importaciones = ImportacionCatalogo::where('id_local', $local->id_local)
@@ -34,7 +34,7 @@ class ImportacionController extends Controller
     {
         $local = $request->user()->local;
         if (! $local) {
-            return redirect()->route('home')->with('error', 'Primero crea tu tienda para poder importar productos.');
+            return redirect()->route('home')->with('error', 'Primero crea tu tienda para poder traer productos de tu red social.');
         }
 
         $url = rtrim($request->validated()['url_red_social'], '/');
@@ -48,7 +48,7 @@ class ImportacionController extends Controller
             ImportacionCatalogo::create([
                 'url_red_social' => $url,
                 'estado' => 'DUPLICADA',
-                'mensaje_resultado' => 'Enlace ya sincronizado previamente (RF-40); confirme si desea continuar',
+                'mensaje_resultado' => 'Este enlace ya se había importado antes.',
                 'id_local' => $local->id_local,
             ]);
 
@@ -66,7 +66,7 @@ class ImportacionController extends Controller
         ProcesarImportacion::dispatch($imp->id_importacion);
 
         return redirect()->route('sincronizacion.index')
-            ->with('ok', 'Importación iniciada. Actualiza en unos segundos para ver el resultado.');
+            ->with('exito', 'Estamos leyendo tu publicación. Dale unos segundos y aparecerá aquí.');
     }
 
     public function show(Request $request, int $id)

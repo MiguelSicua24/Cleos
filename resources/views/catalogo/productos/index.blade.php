@@ -6,7 +6,8 @@
     <h1>Mis productos</h1>
 
     <div class="acciones">
-        <a class="boton-chico" href="{{ route('productos.create') }}">Nuevo producto</a>
+        <a class="boton-chico" href="{{ route('productos.create') }}">Crear producto</a>
+        <a class="boton-chico boton-claro" href="{{ route('sincronizacion.index') }}">Traer desde mi red social</a>
     </div>
 
     <form method="GET" action="{{ route('productos.index') }}" class="buscador">

@@ -22,7 +22,7 @@ class ImportarEnlaceRequest extends FormRequest
                     fn ($d) => $host === $d || str_ends_with($host, '.' . $d)
                 );
                 if (! $ok) {
-                    $fail('El enlace debe ser de Instagram, Facebook o TikTok.');
+                    $fail('Pega un enlace de Instagram, Facebook o TikTok.');
                 }
             }],
             'forzar' => ['nullable', 'boolean'],
@@ -32,9 +32,9 @@ class ImportarEnlaceRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'url_red_social.required' => 'Pega el enlace de la publicación.',
-            'url_red_social.url' => 'El enlace no es válido. Debe empezar por https://',
-            'url_red_social.max' => 'El enlace es demasiado largo.',
+            'url_red_social.required' => 'Pega el enlace de tu publicación. Lo copias desde la opción «Compartir» → «Copiar enlace».',
+            'url_red_social.url' => 'Ese enlace no se ve completo. Debe empezar por https:// (cópialo de nuevo desde tu red social).',
+            'url_red_social.max' => 'Ese enlace es demasiado largo.',
         ];
     }
 }

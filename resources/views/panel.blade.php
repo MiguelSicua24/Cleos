@@ -8,6 +8,12 @@
     <p>Rol: {{ $usuario->roles->pluck('nombre')->join(', ') }}</p>
 
     @if ($usuario->tieneRol('EMPRENDEDOR'))
-        <p><a class="boton-chico" href="{{ route('mitienda.index') }}">Ir a mi tienda</a></p>
+        <h2>¿Qué quieres hacer hoy?</h2>
+        <div class="rejilla">
+            <a class="tarjeta-tienda" href="{{ route('mitienda.index') }}"><strong>Mi tienda</strong><span>Cambia tu nombre, logo y colores</span></a>
+            <a class="tarjeta-tienda" href="{{ route('productos.create') }}"><strong>Crear un producto</strong><span>Con fotos, precio y cantidad</span></a>
+            <a class="tarjeta-tienda" href="{{ route('sincronizacion.create') }}"><strong>Traer de mi red social</strong><span>Pega el enlace de tu publicación</span></a>
+            <a class="tarjeta-tienda" href="{{ route('recibidos.index') }}"><strong>Pedidos</strong><span>Responde las solicitudes de tus clientes</span></a>
+        </div>
     @endif
 @endsection
