@@ -11,6 +11,7 @@ use App\Models\Usuario;
 use App\Models\Variante;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use App\Jobs\EnviarNotificacion;
 
 class PedidoService
 {
@@ -255,10 +256,13 @@ class PedidoService
 
     private function avisar(string $tipo, int $idPedido, int $idDestinatario): void
     {
-        Notificacion::forceCreate([
+        $n = Notificacion::forceCreate([
             'tipo' => $tipo,
             'id_pedido' => $idPedido,
             'id_destinatario' => $idDestinatario,
         ]);
+
+        // afterCommit: el correo solo se encola si la transacción del pedido termina bien.
+        EnviarNotificacion::dispatch($n->id_notificacion)->afterCommit();
     }
 }

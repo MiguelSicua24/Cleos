@@ -11,6 +11,8 @@ use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Services\PedidoPdf;
+use Illuminate\Http\Response;
 use App\Http\Controllers\Concerns\ManejaErroresPedido;
 use Illuminate\Support\Facades\Validator;
 
@@ -80,6 +82,15 @@ class PedidoController extends Controller
         return redirect()->route('pedidos.show', $pedido->id_pedido)->with('exito', $mensaje);
     }
 
+        public function pdf(Request $request, PedidoPdf $pdf, int $id): Response|RedirectResponse
+    {
+        $pedido = Pedido::where('id_cliente', $request->user()->id_usuario)->findOrFail($id);
+
+        if ($pedido->estado !== 'CONFIRMADO') {
+            return back()->with('error', 'El resumen en PDF solo está disponible para pedidos confirmados.');
+        }
+
+        return $pdf->respuesta($pedido);
         public function responder(Request $request, PedidoService $servicio, int $id): RedirectResponse
     {
         $validador = Validator::make($request->all(), [
