@@ -16,6 +16,7 @@
                     @if (auth()->user()->tieneRol('EMPRENDEDOR'))
                         <a href="{{ route('mitienda.index') }}">Mi tienda</a>
                         <a href="{{ route('productos.index') }}">Productos</a>
+                        <a href="{{ route('recibidos.index') }}">Pedidos</a>
                         <a href="{{ route('reportes.index') }}">Reportes</a>
                     @endif
                     @if (auth()->user()->tieneRol('ADMINISTRADOR'))
@@ -25,6 +26,7 @@
                     <a href="{{ route('panel') }}">{{ auth()->user()->nombre }}</a>
 
                     @if (auth()->user()->tieneRol('CLIENTE'))
+                        <a href="{{ route('pedidos.index') }}">Mis pedidos</a>
                         <a href="{{ route('carrito.index') }}">Carrito ({{ app(\App\Services\Carrito::class)->totalUnidades() }})</a>
                     @endif
                     
