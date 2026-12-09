@@ -33,10 +33,53 @@
             @include('catalogo.productos._form')
             <button type="submit" class="boton">Guardar cambios</button>
         </form>
+
+        <form method="POST" action="{{ route('productos.destroy', $producto->id_producto) }}"
+              onsubmit="return confirm('¿Eliminar este producto y sus fotos? Esta acción no se puede deshacer.');">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="boton-chico boton-peligro">Eliminar producto</button>
+        </form>
     </div>
 
     <div class="tarjeta tarjeta-ancha">
-        <h2>Variantes y stock</h2>
+        <h2>Fotos del producto</h2>
+        @if ($producto->imagenes->isEmpty())
+            <p>Aún no tiene fotos. Un producto con fotos se vende mucho más.</p>
+        @else
+            <div class="galeria">
+                @foreach ($producto->imagenes as $img)
+                    <figure class="galeria-item">
+                        <img src="{{ $img->url_publica }}" alt="Foto {{ $loop->iteration }} de {{ $producto->nombre }}">
+                        <figcaption>{{ $loop->first ? 'Foto principal' : 'Foto ' . $loop->iteration }}</figcaption>
+                        <form method="POST" action="{{ route('productos.imagenes.destroy', [$producto->id_producto, $img->id_imagen]) }}"
+                              onsubmit="return confirm('¿Eliminar esta foto?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="boton-chico boton-peligro">Quitar</button>
+                        </form>
+                    </figure>
+                @endforeach
+            </div>
+        @endif
+
+        @if ($producto->imagenes->count() < 5)
+            <form method="POST" action="{{ route('productos.imagenes.store', $producto->id_producto) }}" enctype="multipart/form-data">
+                @csrf
+                <label for="imagenes">Agregar fotos (te quedan {{ 5 - $producto->imagenes->count() }})</label>
+                <input id="imagenes" type="file" name="imagenes[]" accept="image/jpeg,image/png,image/webp" multiple required>
+                <p class="ayuda">JPG, PNG o WEBP, máximo 2 MB cada una.</p>
+                @error('imagenes') <p class="error">{{ $message }}</p> @enderror
+                @error('imagenes.*') <p class="error">{{ $message }}</p> @enderror
+                <button type="submit" class="boton-chico">Subir fotos</button>
+            </form>
+        @else
+            <p class="ayuda">Ya tienes 5 fotos, que es el máximo. Quita una para subir otra.</p>
+        @endif
+    </div>
+
+    <div class="tarjeta tarjeta-ancha">
+        <h2>Tallas, colores, precio y cantidad disponible</h2>
 
         @if ($errors->variante->any())
             <div class="aviso-error">
@@ -58,7 +101,7 @@
                 </div>
 
                 <details>
-                    <summary>Editar o ajustar stock</summary>
+                    <summary>Editar o ajustar cantidad</summary>
 
                     <form method="POST" class="fila-form"
                           action="{{ route('productos.variantes.update', [$producto->id_producto, $v->id_variante]) }}">
@@ -96,10 +139,10 @@
                 </details>
             </div>
         @empty
-            <p>Este producto aún no tiene variantes.</p>
+            <p>Aún no has agregado tallas, colores ni precio. Sin esto el producto no se puede activar.</p>
         @endforelse
 
-        <h3>Nueva variante</h3>
+        <h3>Agregar talla, color o presentación</h3>
         <form method="POST" class="fila-form"
               action="{{ route('productos.variantes.store', $producto->id_producto) }}">
             @csrf

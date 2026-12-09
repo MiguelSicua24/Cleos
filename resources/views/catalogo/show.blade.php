@@ -15,7 +15,21 @@
         </p>
 
         <div class="ficha">
-            <div class="ficha-imagen">{{ mb_strtoupper(mb_substr($producto->nombre, 0, 1)) }}</div>
+            @php($fotos = $producto->imagenes()->whereNull('id_variante')->get())
+            @if ($fotos->isNotEmpty())
+                <div class="ficha-fotos">
+                    <img class="ficha-foto-principal" src="{{ $fotos->first()->url_publica }}" alt="{{ $producto->nombre }}">
+                    @if ($fotos->count() > 1)
+                        <div class="ficha-miniaturas">
+                            @foreach ($fotos->skip(1) as $f)
+                                <img src="{{ $f->url_publica }}" alt="Otra foto de {{ $producto->nombre }}">
+                            @endforeach
+                        </div>
+                    @endif
+                </div>
+            @else
+                <div class="ficha-imagen">{{ mb_strtoupper(mb_substr($producto->nombre, 0, 1)) }}</div>
+            @endif
 
             <div>
                 <h1>{{ $producto->nombre }}</h1>

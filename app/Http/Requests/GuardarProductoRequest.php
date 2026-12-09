@@ -27,6 +27,8 @@ class GuardarProductoRequest extends FormRequest
                     ->where('id_local', $idLocal)
                     ->ignore($this->route('id'), 'id_producto'),
             ],
+            'imagenes' => ['nullable', 'array', 'max:5'],
+            'imagenes.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'categorias' => ['nullable', 'array'],
             'categorias.*' => [
                 'integer',
@@ -39,6 +41,11 @@ class GuardarProductoRequest extends FormRequest
     {
         return [
             'required' => 'Este campo es obligatorio.',
+            'nombre.required' => 'Escribe el nombre del producto. Ejemplo: Camiseta de algodón.',
+            'imagenes.max' => 'Puedes subir máximo 5 fotos.',
+            'imagenes.*.image' => 'El archivo debe ser una foto.',
+            'imagenes.*.mimes' => 'Las fotos deben ser JPG, PNG o WEBP.',
+            'imagenes.*.max' => 'Cada foto puede pesar máximo 2 MB.',
             'max' => 'No puede superar :max caracteres.',
             'codigo_referencia.unique' => 'Ya tienes un producto con ese código de referencia.',
             'categorias.*.exists' => 'Una de las categorías elegidas no está disponible.',

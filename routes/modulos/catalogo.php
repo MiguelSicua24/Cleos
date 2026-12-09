@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\CategoriaController;
 use App\Http\Controllers\Catalogo\CatalogoController;
+use App\Http\Controllers\Catalogo\ImagenController;
 use App\Http\Controllers\Catalogo\ProductoController;
 use App\Http\Controllers\Catalogo\StockController;
 use App\Http\Controllers\Catalogo\VarianteController;
@@ -36,7 +37,13 @@ Route::middleware(['auth', 'rol:EMPRENDEDOR'])
         Route::post('/', [ProductoController::class, 'store'])->name('store');
         Route::get('/{id}/editar', [ProductoController::class, 'edit'])->whereNumber('id')->name('edit');
         Route::put('/{id}', [ProductoController::class, 'update'])->whereNumber('id')->name('update');
+        Route::delete('/{id}', [ProductoController::class, 'destroy'])->whereNumber('id')->name('destroy');
         Route::patch('/{id}/estado', [ProductoController::class, 'cambiarEstado'])->whereNumber('id')->name('estado');
+
+        Route::post('/{id}/imagenes', [ImagenController::class, 'store'])
+            ->whereNumber('id')->name('imagenes.store');
+        Route::delete('/{id}/imagenes/{imagen}', [ImagenController::class, 'destroy'])
+            ->whereNumber(['id', 'imagen'])->name('imagenes.destroy');
 
         Route::post('/{id}/variantes', [VarianteController::class, 'store'])
             ->whereNumber('id')->name('variantes.store');

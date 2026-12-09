@@ -52,7 +52,7 @@ class ProcesarImportacion implements ShouldQueue
 
             $imp->update([
                 'estado' => 'EXITOSA',
-                'mensaje_resultado' => '1 borrador extraído' . ($datos['precio'] ? ' (precio sugerido: $' . number_format($datos['precio'], 0, ',', '.') . ')' : ''),
+                'mensaje_resultado' => 'Producto leído. Revísalo y publícalo.' . ($datos['precio'] ? ' Precio que vimos: $' . number_format($datos['precio'], 0, ',', '.') . '.' : ''),
             ]);
         });
     }
@@ -60,7 +60,7 @@ class ProcesarImportacion implements ShouldQueue
     public function failed(\Throwable $e): void
     {
         report($e);
-        $mensaje = $e instanceof \RuntimeException ? $e->getMessage() : 'No se pudo leer el enlace.';
+        $mensaje = ($e instanceof \RuntimeException ? $e->getMessage() : 'No se pudo leer el enlace.') . ' Puedes crear el producto a mano.';
         ImportacionCatalogo::where('id_importacion', $this->idImportacion)
             ->update(['estado' => 'FALLIDA', 'mensaje_resultado' => Str::limit($mensaje, 250, '')]);
     }
@@ -68,14 +68,27 @@ class ProcesarImportacion implements ShouldQueue
     private function descargarImagen(string $url, int $idImp, int $n): ?string
     {
         try {
-            $r = Http::timeout(15)->get($url);
-            $tipo = $r->header('Content-Type');
+            // Primero se verifica que la dirección sea pública (evita pedir recursos internos); recién después se descarga.
             if (! $this->urlPublicaSegura($url)) {
                 return null;
             }
+
             $r = Http::timeout(15)->withOptions(['allow_redirects' => false])->get($url);
-            $ruta = "importaciones/{$idImp}/{$n}.jpg";
+            $tipo = strtolower((string) $r->header('Content-Type'));
+            $extension = match (true) {
+                str_contains($tipo, 'image/png') => 'png',
+                str_contains($tipo, 'image/webp') => 'webp',
+                str_contains($tipo, 'image/jpeg'), str_contains($tipo, 'image/jpg') => 'jpg',
+                default => null,
+            };
+
+            if (! $r->successful() || $extension === null || strlen($r->body()) > 2 * 1024 * 1024) {
+                return null;
+            }
+
+            $ruta = "importaciones/{$idImp}/{$n}.{$extension}";
             Storage::disk('public')->put($ruta, $r->body());
+
             return $ruta;
         } catch (\Throwable) {
             return null;

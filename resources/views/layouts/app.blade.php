@@ -16,11 +16,14 @@
                     @if (auth()->user()->tieneRol('EMPRENDEDOR'))
                         <a href="{{ route('mitienda.index') }}">Mi tienda</a>
                         <a href="{{ route('productos.index') }}">Productos</a>
+                        <a href="{{ route('sincronizacion.index') }}">Traer de mi red social</a>
                         <a href="{{ route('recibidos.index') }}">Pedidos</a>
                         <a href="{{ route('reportes.index') }}">Reportes</a>
                     @endif
                     @if (auth()->user()->tieneRol('ADMINISTRADOR'))
                         <a href="{{ route('categorias.index') }}">Categorías</a>
+                        <a href="{{ route('admin.tiendas.index') }}">Tiendas</a>
+                        <a href="{{ route('admin.usuarios.index') }}">Usuarios</a>
                         <a href="{{ route('reportes.index') }}">Reportes</a>
                     @endif
                     <a href="{{ route('panel') }}">{{ auth()->user()->nombre }}</a>
