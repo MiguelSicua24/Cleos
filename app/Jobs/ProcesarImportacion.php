@@ -70,9 +70,10 @@ class ProcesarImportacion implements ShouldQueue
         try {
             $r = Http::timeout(15)->get($url);
             $tipo = $r->header('Content-Type');
-            if (! $r->successful() || ! str_starts_with((string) $tipo, 'image/') || strlen($r->body()) > 5_000_000) {
+            if (! $this->urlPublicaSegura($url)) {
                 return null;
             }
+            $r = Http::timeout(15)->withOptions(['allow_redirects' => false])->get($url);
             $ruta = "importaciones/{$idImp}/{$n}.jpg";
             Storage::disk('public')->put($ruta, $r->body());
             return $ruta;
@@ -80,4 +81,22 @@ class ProcesarImportacion implements ShouldQueue
             return null;
         }
     }
+
+    private function urlPublicaSegura(string $url): bool
+{
+    $p = parse_url($url);
+    if (($p['scheme'] ?? '') !== 'https' || empty($p['host'])) {
+        return false;
+    }
+    $ips = gethostbynamel($p['host']) ?: [];
+    if (! $ips) {
+        return false;
+    }
+    foreach ($ips as $ip) {
+        if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return false;
+        }
+    }
+    return true;
+}
 }
