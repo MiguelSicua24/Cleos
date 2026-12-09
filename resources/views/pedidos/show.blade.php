@@ -90,6 +90,10 @@
             </form>
         @endif
 
+        @if ($pedido->estado === 'CONFIRMADO')
+            <p><a class="boton-chico" href="{{ route('pedidos.pdf', $pedido->id_pedido) }}" target="_blank" rel="noopener">Descargar resumen (PDF)</a></p>
+        @endif
+
         @if ($whatsapp)
             <p><a class="boton-chico" href="{{ $whatsapp }}" target="_blank" rel="noopener">Escribir a la tienda por WhatsApp</a></p>
         @endif
