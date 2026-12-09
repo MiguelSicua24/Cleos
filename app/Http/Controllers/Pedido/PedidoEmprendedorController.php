@@ -102,4 +102,16 @@ class PedidoEmprendedorController extends Controller
             ? back()->with('error', $error)
             : redirect()->route('recibidos.show', $id)->with('exito', 'Pedido cancelado.');
     }
+
+        public function pdf(Request $request, PedidoPdf $pdf, int $id): Response|RedirectResponse
+    {
+        $local = $this->localPropio($request);
+        $pedido = Pedido::where('id_local', $local->id_local)->findOrFail($id);
+
+        if ($pedido->estado !== 'CONFIRMADO') {
+            return back()->with('error', 'El resumen en PDF solo está disponible para pedidos confirmados.');
+        }
+
+        return $pdf->respuesta($pedido);
+    }
 }

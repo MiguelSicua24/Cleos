@@ -82,7 +82,7 @@ class PedidoController extends Controller
         return redirect()->route('pedidos.show', $pedido->id_pedido)->with('exito', $mensaje);
     }
 
-        public function pdf(Request $request, PedidoPdf $pdf, int $id): Response|RedirectResponse
+    public function pdf(Request $request, PedidoPdf $pdf, int $id): Response|RedirectResponse
     {
         $pedido = Pedido::where('id_cliente', $request->user()->id_usuario)->findOrFail($id);
 
@@ -91,7 +91,9 @@ class PedidoController extends Controller
         }
 
         return $pdf->respuesta($pedido);
-        public function responder(Request $request, PedidoService $servicio, int $id): RedirectResponse
+    }
+
+    public function responder(Request $request, PedidoService $servicio, int $id): RedirectResponse
     {
         $validador = Validator::make($request->all(), [
             'decision' => ['required', 'in:aceptar,rechazar'],

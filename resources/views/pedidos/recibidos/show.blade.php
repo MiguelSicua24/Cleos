@@ -97,6 +97,11 @@
             @endif
         @endif
 
+                
+        @if ($pedido->estado === 'CONFIRMADO')
+            <p><a class="boton-chico" href="{{ route('recibidos.pdf', $pedido->id_pedido) }}" target="_blank" rel="noopener">Descargar resumen (PDF)</a></p>
+        @endif
+
         @if (in_array($pedido->estado, ['SOLICITADO', 'COTIZADO'], true))
             <form method="POST" action="{{ route('recibidos.cancelar', $pedido->id_pedido) }}"
                   onsubmit="return confirm('¿Cancelar este pedido?');">

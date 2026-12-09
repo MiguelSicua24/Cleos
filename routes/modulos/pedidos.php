@@ -23,6 +23,7 @@ Route::middleware(['auth', 'rol:CLIENTE'])->group(function () {
         Route::post('/enviar/{local}', [PedidoController::class, 'store'])->whereNumber('local')->name('store');
         Route::post('/{id}/responder', [PedidoController::class, 'responder'])->whereNumber('id')->name('responder');
         Route::post('/{id}/cancelar', [PedidoController::class, 'cancelar'])->whereNumber('id')->name('cancelar');
+        Route::get('/{id}/pdf', [PedidoController::class, 'pdf'])->whereNumber('id')->name('pdf');
     });
 });
 
@@ -35,4 +36,5 @@ Route::middleware(['auth', 'rol:EMPRENDEDOR'])
         Route::get('/{id}', [PedidoEmprendedorController::class, 'show'])->whereNumber('id')->name('show');
         Route::post('/{id}/cotizar', [PedidoEmprendedorController::class, 'cotizar'])->whereNumber('id')->name('cotizar');
         Route::post('/{id}/cancelar', [PedidoEmprendedorController::class, 'cancelar'])->whereNumber('id')->name('cancelar');
+        Route::get('/{id}/pdf', [PedidoEmprendedorController::class, 'pdf'])->whereNumber('id')->name('pdf');
     });
